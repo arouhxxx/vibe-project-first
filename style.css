@@ -1,16 +1,17 @@
 :root {
-  --bg: #0f172a;
-  --bg-elevated: #020617;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --accent-strong: #0ea5e9;
-  --danger: #f97373;
-  --text-main: #e5e7eb;
-  --text-dim: #9ca3af;
-  --border-subtle: rgba(148, 163, 184, 0.3);
+  /* 莫兰迪绿系主色 */
+  --bg: #e5ede6;
+  --bg-elevated: rgba(241, 247, 243, 0.96);
+  --accent: #7aa38b;
+  --accent-soft: rgba(122, 163, 139, 0.16);
+  --accent-strong: #6a927d;
+  --danger: #e88787;
+  --text-main: #374047;
+  --text-dim: #8c9aa2;
+  --border-subtle: rgba(167, 188, 175, 0.7);
   --radius-lg: 16px;
   --radius-sm: 10px;
-  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+  --shadow-soft: 0 18px 45px rgba(122, 146, 125, 0.45);
 }
 
 *,
@@ -26,14 +27,14 @@ body {
   align-items: center;
   justify-content: center;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top, #1e293b, #020617 52%, #000 100%);
+  background: radial-gradient(circle at top left, #d6e1d7, #eae8dd 45%, #d7e3dc 100%);
   color: var(--text-main);
 }
 
 .app {
   width: min(520px, 100% - 32px);
-  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 60%),
-    radial-gradient(circle at bottom right, rgba(94, 234, 212, 0.16), transparent 65%),
+  background: radial-gradient(circle at top left, rgba(122, 163, 139, 0.2), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(216, 187, 154, 0.2), transparent 65%),
     var(--bg-elevated);
   padding: 24px 22px 18px;
   border-radius: 24px;
@@ -49,7 +50,7 @@ body {
 
 .app-header h1 {
   margin: 0 0 6px;
-  font-size: 26px;
+  font-size: 30px;
   letter-spacing: 0.04em;
   display: inline-flex;
   align-items: center;
@@ -61,8 +62,8 @@ body {
   width: 9px;
   height: 28px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #38bdf8, #22c55e);
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.7);
+  background: linear-gradient(180deg, #7aa38b, #c1b39b);
+  box-shadow: 0 0 18px rgba(122, 163, 139, 0.8);
 }
 
 .subtitle {
@@ -85,8 +86,8 @@ body {
   flex: 1;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(148, 163, 184, 0.55);
-  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.85);
   color: var(--text-main);
   font-size: 14px;
   outline: none;
@@ -95,13 +96,13 @@ body {
 }
 
 .todo-input::placeholder {
-  color: rgba(148, 163, 184, 0.9);
+  color: var(--text-dim);
 }
 
 .todo-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.65), 0 14px 30px rgba(8, 47, 73, 0.7);
-  background: rgba(15, 23, 42, 0.98);
+  box-shadow: 0 0 0 1px rgba(122, 163, 139, 0.6), 0 14px 30px rgba(148, 180, 155, 0.55);
+  background: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -109,8 +110,8 @@ body {
   padding: 0 16px;
   border-radius: var(--radius-sm);
   border: none;
-  background: linear-gradient(135deg, var(--accent-strong), #22c55e);
-  color: #0b1120;
+  background: linear-gradient(135deg, var(--accent-strong), #c6b49b);
+  color: #f5f5f2;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -125,19 +126,19 @@ body {
 .btn-primary:hover {
   transform: translateY(-1px);
   filter: brightness(1.05);
-  box-shadow: 0 16px 34px rgba(34, 197, 94, 0.52);
+  box-shadow: 0 16px 34px rgba(160, 150, 132, 0.58);
 }
 
 .btn-primary:active {
   transform: translateY(0);
-  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.4);
+  box-shadow: 0 8px 18px rgba(160, 150, 132, 0.4);
 }
 
 .btn-ghost {
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.5);
+  border: 1px solid var(--border-subtle);
   padding: 4px 10px;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(255, 255, 255, 0.7);
   color: var(--text-dim);
   font-size: 12px;
   cursor: pointer;
@@ -149,9 +150,9 @@ body {
 }
 
 .btn-ghost:hover {
-  background: rgba(15, 23, 42, 0.95);
-  border-color: rgba(148, 163, 184, 0.9);
-  color: var(--text-main);
+  background: #ffffff;
+  border-color: rgba(122, 163, 139, 0.9);
+  color: var(--accent-strong);
   transform: translateY(-0.5px);
 }
 
@@ -162,15 +163,15 @@ body {
   gap: 8px;
   padding: 8px 10px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.65);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-subtle);
   margin-bottom: 10px;
 }
 
 .filter-group {
   display: inline-flex;
   gap: 4px;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(244, 247, 244, 0.9);
   padding: 2px;
   border-radius: 999px;
 }
@@ -194,7 +195,7 @@ body {
 .filter-btn.active {
   background: var(--accent-soft);
   color: var(--accent-strong);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.32);
+  box-shadow: 0 0 0 1px rgba(122, 163, 139, 0.32);
 }
 
 .todo-list {
@@ -216,7 +217,7 @@ body {
 }
 
 .todo-list::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(148, 163, 184, 0.4), rgba(75, 85, 99, 0.9));
+  background: linear-gradient(180deg, rgba(167, 188, 175, 0.6), rgba(140, 154, 145, 0.9));
   border-radius: 999px;
 }
 
@@ -227,17 +228,17 @@ body {
   padding: 8px 10px;
   margin-bottom: 6px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.96));
-  border: 1px solid rgba(30, 64, 175, 0.65);
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.7);
+  background: linear-gradient(135deg, #fdfcf9, #f3f6f3);
+  border: 1px solid rgba(189, 205, 193, 0.9);
+  box-shadow: 0 10px 20px rgba(166, 187, 174, 0.45);
   transition: transform 0.08s ease, box-shadow 0.12s ease, border-color 0.15s ease,
     background 0.15s ease;
 }
 
 .todo-item:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.85);
-  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 14px 26px rgba(166, 187, 174, 0.7);
+  border-color: rgba(122, 163, 139, 0.8);
 }
 
 .todo-item-main {
@@ -251,14 +252,14 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.9);
+  border: 1px solid rgba(167, 188, 175, 0.9);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.3), transparent 50%),
-    rgba(15, 23, 42, 0.9);
+  background: radial-gradient(circle at top left, rgba(122, 163, 139, 0.3), transparent 50%),
+    rgba(250, 252, 250, 0.96);
   transition: background 0.18s ease, border-color 0.18s ease, transform 0.08s ease,
     box-shadow 0.15s ease;
 }
@@ -278,20 +279,26 @@ body {
   word-break: break-word;
 }
 
+.todo-meta {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
 .todo-item.completed .todo-text {
-  color: rgba(148, 163, 184, 0.95);
+  color: rgba(140, 154, 145, 0.98);
   text-decoration: line-through;
 }
 
 .todo-item.completed .checkbox {
   border-color: transparent;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.58);
-  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.8), transparent 55%),
-    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.8), transparent 60%);
+  box-shadow: 0 0 0 1px rgba(122, 163, 139, 0.7);
+  background: radial-gradient(circle at top left, rgba(122, 163, 139, 0.85), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(198, 180, 155, 0.9), transparent 60%);
 }
 
 .todo-item.completed .checkbox-icon {
-  background: #0b1120;
+  background: #fdfcf9;
   transform: scale(0.8);
 }
 
@@ -306,7 +313,7 @@ body {
   height: 24px;
   border-radius: 999px;
   border: none;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(236, 241, 237, 0.9);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -317,13 +324,13 @@ body {
 }
 
 .icon-btn:hover {
-  background: rgba(30, 64, 175, 0.9);
-  color: #e5e7eb;
+  background: rgba(122, 163, 139, 0.9);
+  color: #fdfcf9;
 }
 
 .icon-btn.delete:hover {
-  background: rgba(127, 29, 29, 0.95);
-  color: #fee2e2;
+  background: rgba(193, 133, 133, 0.96);
+  color: #fdf2f2;
 }
 
 .app-footer {
@@ -347,8 +354,8 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #22c55e;
-  box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+  background: #7aa38b;
+  box-shadow: 0 0 10px rgba(122, 163, 139, 0.85);
 }
 
 @media (max-width: 480px) {

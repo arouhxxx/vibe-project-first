@@ -11,6 +11,27 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 let todos = [];
 let currentFilter = "all";
 
+function formatTodoDate(todo) {
+  try {
+    const value = todo.createdAt || todo.created_at;
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const dateStr = date.toLocaleDateString("zh-CN", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const timeStr = date.toLocaleTimeString("zh-CN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return `创建于 ${dateStr} ${timeStr}`;
+  } catch {
+    return "";
+  }
+}
+
 function loadFromStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -51,12 +72,21 @@ function createTodoItemElement(todo) {
   checkboxIcon.className = "checkbox-icon";
   checkbox.appendChild(checkboxIcon);
 
+  const textWrapper = document.createElement("div");
+
   const text = document.createElement("div");
   text.className = "todo-text";
   text.textContent = todo.text;
 
+  const meta = document.createElement("div");
+  meta.className = "todo-meta";
+  meta.textContent = formatTodoDate(todo);
+
+  textWrapper.appendChild(text);
+  textWrapper.appendChild(meta);
+
   main.appendChild(checkbox);
-  main.appendChild(text);
+  main.appendChild(textWrapper);
 
   const actions = document.createElement("div");
   actions.className = "todo-actions";
@@ -105,6 +135,7 @@ function addTodo(text) {
     id: Date.now(),
     text: trimmed,
     completed: false,
+    createdAt: new Date().toISOString(),
   };
 
   todos.unshift(todo);
