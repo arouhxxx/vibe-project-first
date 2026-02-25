@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的待办清单</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>我的待办清单</h1>
+        <p class="subtitle">简单记录今天要做的事</p>
+      </header>
+
+      <main class="app-main">
+        <form id="todo-form" class="todo-form">
+          <input
+            id="todo-input"
+            class="todo-input"
+            type="text"
+            placeholder="输入待办事项，按回车或点击添加…"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">添加</button>
+        </form>
+
+        <section class="toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="active">未完成</button>
+            <button class="filter-btn" data-filter="completed">已完成</button>
+          </div>
+          <button id="clear-completed" class="btn-ghost">清除已完成</button>
+        </section>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <footer class="app-footer">
+          <span id="left-count">0 个任务未完成</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
